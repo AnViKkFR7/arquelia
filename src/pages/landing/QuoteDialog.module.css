@@ -1,0 +1,155 @@
+/* Formulario por pasos del diálogo de presupuesto. La caja del diálogo, los
+   campos, el botón y el consentimiento vienen de Landing.module.css; aquí sólo
+   lo propio de los pasos (barra de progreso, opciones, contador). */
+
+.progress {
+  display: flex;
+  gap: 4px;
+  margin: 2px 0 22px;
+}
+
+.bar {
+  flex: 1;
+  height: 3px;
+  background: #e6e8e2;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: #e8b943;
+  transition: width 0.4s var(--ease);
+}
+
+.step {
+  animation: stepIn 0.35s var(--ease);
+}
+
+@keyframes stepIn {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.back {
+  margin: 0 0 6px;
+  padding: 4px 0;
+  font-size: 13px;
+  color: #777b72;
+}
+
+.back:hover {
+  color: var(--ink);
+}
+
+.title {
+  max-width: 22ch;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.option {
+  padding: 17px 15px;
+  border: 1.5px solid #ced3c6;
+  border-radius: 6px;
+  background: #fff;
+  text-align: left;
+  font-size: 14.5px;
+  font-weight: 550;
+  line-height: 1.35;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.option:hover {
+  border-color: #be9b43;
+}
+
+.optionOn {
+  border-color: #be9533;
+  background: #fbf6e6;
+  color: #6e5214;
+}
+
+.span2 {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 360px) {
+  .options {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ideaField {
+  margin-top: 20px;
+  margin-bottom: 0;
+}
+
+/* div.ideaField: un punto más de especificidad que `.field textarea` (min-height: 47px) del CSS de la landing */
+div.ideaField textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.5;
+}
+
+.counter {
+  text-align: right;
+  font-size: 12px;
+  color: #777b72;
+}
+
+.counterWarn {
+  color: #b5720a;
+}
+
+.counterLimit {
+  color: #933a22;
+  font-weight: 600;
+}
+
+.contactFirst {
+  margin-top: 22px;
+}
+
+.optional {
+  color: #888f7e;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.actions {
+  margin-top: 26px;
+}
+
+.actions button {
+  width: 100%;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.errorLink {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 600;
+}

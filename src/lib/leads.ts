@@ -30,7 +30,11 @@ export type LeadResult = { ok: true } | { ok: false; reason: 'invalid' | 'networ
  * `data.company_website` es el campo trampa anti-bots: tiene que llegar vacío.
  * `source_path` y `source_campaign` se rellenan solos con la URL actual.
  */
-export async function submitLead(data: CTAFormData): Promise<LeadResult> {
+export async function submitLead(
+  data: CTAFormData,
+  /** Versión del texto de consentimiento mostrado, si no es el de la web (p. ej. el de la landing). */
+  options: { consentTextVersion?: string } = {},
+): Promise<LeadResult> {
   if (!COMPANY_ID) {
     console.warn('[leads] VITE_ARQUELIA_COMPANY_ID no está configurado — solicitud descartada')
     return { ok: false, reason: 'invalid' }
@@ -54,7 +58,7 @@ export async function submitLead(data: CTAFormData): Promise<LeadResult> {
         source_utm_term: attribution.utm_term,
         source_utm_content: attribution.utm_content,
         source_campaign: attribution.utm_campaign,
-        consent_text_version: LEAD_PRIVACY_TEXT_VERSION,
+        consent_text_version: options.consentTextVersion ?? LEAD_PRIVACY_TEXT_VERSION,
       }),
       signal: AbortSignal.timeout(25000),
     })

@@ -1,0 +1,79 @@
+.main {
+  display: grid;
+  place-items: center;
+  padding-block: 56px 72px;
+  min-height: calc(100dvh - 190px);
+}
+
+.card {
+  width: min(640px, 100%);
+  text-align: center;
+}
+
+.card > :global(*) {
+  margin-inline: auto;
+}
+
+.title {
+  margin-top: 12px;
+  font-family: var(--font-display, var(--font));
+  font-size: clamp(30px, 5vw, 44px);
+}
+
+.lead {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.steps {
+  list-style: none;
+  margin: 36px 0 0;
+  padding: 24px 22px;
+  display: grid;
+  gap: 20px;
+  text-align: left;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.steps li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.steps strong {
+  display: block;
+  font-size: 15px;
+}
+
+.steps li div span {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.num {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f7f3e7;
+  border: 1px solid #eae2ca;
+  color: #9b7a2b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.actions {
+  margin-top: 32px;
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+}
