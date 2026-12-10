@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { LANDING_ASSETS, PROJECTS, WHATSAPP_LABEL } from './content'
+import { LANDING_ASSETS, PROJECTS } from './content'
 import { CampaignFooter } from './CampaignFooter'
 import { Icon } from './Icons'
 import { useCampaignMeta } from './useCampaignMeta'
@@ -21,7 +21,7 @@ const NEXT_STEPS = [
 export function ThanksPage() {
   useCampaignMeta({
     title: 'Solicitud recibida | Arquelia',
-    description: 'Hemos recibido tu solicitud. El equipo de Arquelia te contactará muy pronto.',
+    description: 'Solicitud recibida. Nos pondremos en contacto contigo muy pronto.',
     path: '/gracias',
     image: PROJECTS[0].image,
   })
@@ -42,11 +42,8 @@ export function ThanksPage() {
           <span className={s['success-icon']}>
             <Icon name="check" />
           </span>
-          <p className={s.eyebrow}>SOLICITUD RECIBIDA</p>
-          <h1 className={t.title}>Gracias. Hemos recibido tu solicitud.</h1>
-          <p className={t.lead}>
-            El equipo de Arquelia te contactará por WhatsApp muy pronto para hablar de tu reforma.
-          </p>
+          <h1 className={t.title}>Solicitud recibida.</h1>
+          <p className={t.lead}>Nos pondremos en contacto contigo muy pronto</p>
 
           <ol className={t.steps}>
             {NEXT_STEPS.map((step, i) => (
@@ -63,7 +60,7 @@ export function ThanksPage() {
           <div className={t.actions}>
             <WhatsAppLink className={`${s.button} ${s['button-outline']}`}>
               <Icon name="whatsapp" />
-              ¿Tienes prisa? Escribe al {WHATSAPP_LABEL}
+              ¿Quieres ir más rápido? Escríbenos
             </WhatsAppLink>
             <Link className={s['text-button']} to="/">
               Volver a la web de Arquelia
